@@ -22,3 +22,8 @@ drop policy if exists "anon select attempts" on public.attempts;
 create policy "anon select attempts" on public.attempts for select to anon using (true);
 drop policy if exists "anon update attempts" on public.attempts;
 create policy "anon update attempts" on public.attempts for update to anon using (true) with check (true);
+
+drop policy if exists "anon delete attempts" on public.attempts;
+create policy "anon delete attempts" on public.attempts for delete to anon using (true);
+
+
