@@ -1058,3 +1058,35 @@ else if(!dismissed&&isErr()){var b2=bubble();if(b2&&b2.textContent!==FRASE)sched
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
+
+<!-- Reforco direto da oferta de pista -->
+<script>
+(function(){
+if(location.pathname.indexOf('recrutadora')>-1)return;
+var FRASE='Ixxi! Você gostaria de uma pista para te ajudar?';
+var dismissed=false;
+function bubble(){return document.querySelector('#mascote-guia .mg-bubble')||document.getElementById('mg-bubble');}
+function isErr(){var f=document.getElementById('game-feedback');if(!f)return false;if(f.classList&&f.classList.contains('err'))return true;var t=(f.textContent||'').toLowerCase();return t.indexOf('incorreta')>-1||t.indexOf('errada')>-1||t.indexOf('incorreto')>-1;}
+function ensureOffer(){
+var g=document.getElementById('screen-game');if(!g||!g.classList.contains('active'))return;
+if(dismissed||!isErr())return;
+var b=bubble();if(!b)return;
+if(b.textContent!==FRASE)b.textContent=FRASE;
+var existing=document.querySelector('.mg-hint-offer');
+if(existing)return;
+var box=document.createElement('div');box.className='mg-hint-offer';
+var sim=document.createElement('button');sim.type='button';sim.textContent='Sim';sim.className='mg-hint-sim';
+var nao=document.createElement('button');nao.type='button';nao.textContent='Não';nao.className='mg-hint-nao';
+var hb=document.getElementById('btn-hint');if(hb&&hb.disabled)sim.disabled=true;
+sim.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();dismissed=true;var h=document.getElementById('btn-hint');if(h&&!h.disabled)h.click();var bb=bubble();if(bb)bb.textContent='Aqui vai uma pista para te ajudar:';document.querySelectorAll('.mg-hint-offer').forEach(function(el){if(el.parentNode)el.parentNode.removeChild(el);});});
+nao.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();dismissed=true;document.querySelectorAll('.mg-hint-offer').forEach(function(el){if(el.parentNode)el.parentNode.removeChild(el);});});
+box.appendChild(sim);box.appendChild(nao);
+(b.parentNode||document.body).appendChild(box);
+}
+function init(){
+var btn=document.getElementById('btn-answer');if(btn)btn.addEventListener('click',function(){dismissed=false;setTimeout(ensureOffer,300);setTimeout(ensureOffer,900);});
+setInterval(ensureOffer,250);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
