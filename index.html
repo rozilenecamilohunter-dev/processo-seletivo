@@ -1018,3 +1018,43 @@ setInterval(function(){if(offerActive){var g=document.getElementById('screen-gam
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
+
+<!-- Correcao oferta de pista: reafirma apos a fala da Musa -->
+<script>
+(function(){
+if(location.pathname.indexOf('recrutadora')>-1)return;
+var FRASE='Ixxi! Você gostaria de uma pista para te ajudar?';
+var active=false,prev=null,box=null,timer=null,setting=false,dismissed=false;
+function bubble(){return document.querySelector('#mascote-guia .mg-bubble');}
+function setB(t){var b=bubble();if(!b)return;setting=true;b.textContent=t;setting=false;}
+function isErr(){var f=document.getElementById('game-feedback');if(!f)return false;if(f.classList&&f.classList.contains('err'))return true;var t=(f.textContent||'').toLowerCase();return t.indexOf('incorreta')>-1||t.indexOf('errada')>-1||t.indexOf('incorreto')>-1||t.indexOf('ainda não')>-1;}
+function removeAll(){document.querySelectorAll('.mg-hint-offer').forEach(function(el){if(el.parentNode)el.parentNode.removeChild(el);});box=null;}
+function hide(restore){removeAll();if(restore&&prev!=null)setB(prev);active=false;prev=null;}
+function show(){
+var b=bubble();if(!b)return;
+if(!active){prev=b.textContent;active=true;}
+setB(FRASE);removeAll();
+box=document.createElement('div');box.className='mg-hint-offer';
+var sim=document.createElement('button');sim.type='button';sim.textContent='Sim';sim.className='mg-hint-sim';
+var nao=document.createElement('button');nao.type='button';nao.textContent='Não';nao.className='mg-hint-nao';
+var hb=document.getElementById('btn-hint');if(hb&&hb.disabled)sim.disabled=true;
+sim.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();dismissed=true;var h=document.getElementById('btn-hint');if(h&&!h.disabled)h.click();removeAll();active=false;prev=null;setB('Aqui vai uma pista para te ajudar:');});
+nao.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();dismissed=true;hide(true);});
+box.appendChild(sim);box.appendChild(nao);
+(b.parentNode||document.body).appendChild(box);
+}
+function schedule(){clearTimeout(timer);timer=setTimeout(function(){if(isErr()&&!dismissed)show();},350);}
+function init(){
+var btn=document.getElementById('btn-answer');if(btn)btn.addEventListener('click',function(){dismissed=false;schedule();});
+var fb=document.getElementById('game-feedback');
+if(fb&&window.MutationObserver)new MutationObserver(schedule).observe(fb,{attributes:true,childList:true,characterData:true,subtree:true});
+var b=bubble();
+if(b&&window.MutationObserver)new MutationObserver(function(){if(setting)return;var bb=bubble();if(!bb)return;if(bb.textContent!==FRASE){if(isErr()&&!dismissed)schedule();else if(active)hide(false);}}).observe(b,{childList:true,characterData:true,subtree:true});
+setInterval(function(){
+if(active){var g=document.getElementById('screen-game');if(!g||!g.classList.contains('active')){hide(false);return;}var bb=bubble();if(bb&&bb.textContent!==FRASE&&isErr()&&!dismissed)show();}
+else if(!dismissed&&isErr()){var b2=bubble();if(b2&&b2.textContent!==FRASE)schedule();}
+},700);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
