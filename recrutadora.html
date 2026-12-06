@@ -119,3 +119,45 @@ function addDeleteButtons(){
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 </script>
+
+<script>
+async function doDeleteAttempt(i, a){
+  if(window.SUPABASE_URL && SUPABASE_URL.indexOf('AQUI')===-1 && a.id){
+    try{
+      var resp = await fetch(SUPABASE_URL + '/rest/v1/attempts?id=eq.' + encodeURIComponent(a.id), {method:'DELETE', headers:{apikey:SUPABASE_ANON, Authorization:'Bearer ' + SUPABASE_ANON, Prefer:'return=minimal'}});
+      if(!resp.ok){ alert('Nao foi possivel excluir no servidor (HTTP ' + resp.status + '). Verifique a politica de exclusao (DELETE) no Supabase.'); return; }
+    }catch(e){ alert('Erro ao excluir no servidor: ' + e.message); return; }
+  }
+  try{
+    var raw = localStorage.getItem('processo_seletivo_attempts');
+    if(raw){
+      var arr = JSON.parse(raw);
+      var filtrado = arr.filter(function(x){ if(a.id && x.id) return String(x.id) !== String(a.id); return !(x.candidate_name === a.candidate_name && x.started_at === a.started_at); });
+      localStorage.setItem('processo_seletivo_attempts', JSON.stringify(filtrado));
+    }
+  }catch(e){}
+  attempts.splice(i,1);
+  render();
+}
+function deleteAttemptByIndex(i){
+  var a = attempts[i];
+  if(!a) return;
+  var nome = a.candidate_name || a.nome || a.name || 'candidato(a) sem nome';
+  var list = document.getElementById('list');
+  if(!list) return;
+  var card = list.querySelectorAll(':scope > div')[i];
+  if(!card) return;
+  if(card.querySelector('.confirm-delete-box')) return;
+  var box = document.createElement('div');
+  box.className = 'confirm-delete-box';
+  box.style.cssText = 'margin-top:8px;padding:8px;border:1px solid #fca5a5;background:#fef2f2;border-radius:8px;';
+  var txt = document.createElement('span');
+  txt.textContent = 'Excluir a tentativa de ' + nome + '? Esta acao nao pode ser desfeita e nao afetara as demais tentativas. ';
+  var ok = document.createElement('button'); ok.type='button'; ok.textContent='Confirmar exclusao'; ok.className='ghost'; ok.style.cssText='color:#b91c1c;margin-right:8px;';
+  var cancel = document.createElement('button'); cancel.type='button'; cancel.textContent='Cancelar'; cancel.className='ghost';
+  cancel.onclick = function(){ box.remove(); };
+  ok.onclick = function(){ box.remove(); doDeleteAttempt(i, a); };
+  box.appendChild(txt); box.appendChild(ok); box.appendChild(cancel);
+  card.appendChild(box);
+}
+</script>
