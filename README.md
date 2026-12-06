@@ -5,7 +5,7 @@ Teste de seleção em 7 situações (formato Repense), hospedado gratuitamente n
 ## Links
 
 - Candidato: index.html
-- Painel da recrutadora: recrutadora.html (código keevo-rh-2026)
+- Painel do recrutador(a): recrutadora.html (código keevo-rh-2026)
 
 ## Supabase
 
@@ -18,7 +18,7 @@ A tabela public.attempts guarda nome, início, término, status, pontos, respost
 
 ## E-mail do relatório
 
-O relatório em texto puro para rozilenecamilohunter@gmail.com é gerado no painel da recrutadora (copiar ou baixar .txt). O envio automático usa a rota api/relatorio.js na Vercel: defina RESEND_API_KEY (plano gratuito do Resend) nas variáveis de ambiente da Vercel para habilitar o envio; sem essa chave, o status fica como pendente/falhou com o motivo registrado, sem custo.
+O relatório em texto puro para rozilenecamilohunter@gmail.com é gerado no Painel do recrutador(a) (copiar ou baixar .txt). O envio automático usa a rota api/relatorio.js na Vercel: defina RESEND_API_KEY (plano gratuito do Resend) nas variáveis de ambiente da Vercel para habilitar o envio; sem essa chave, o status fica como pendente/falhou com o motivo registrado, sem custo.
 
 ## Vercel
 
