@@ -970,3 +970,51 @@ var SUPABASE_URL='https://fockhwtzcboqtmzzpcvn.supabase.co'; var SUPABASE_ANON='
 <script>(function(){try{var av=document.querySelector('#mascote-guia .mg-avatar');if(!av)return;var img=document.createElement('img');img.src='media-generation-musa-3d-0-4f1a9daf-b704-49c6-8863-8ea6592a26cd.png';img.alt='Musa, influenciadora digital 3D';img.style.width='100%';img.style.height='100%';img.style.objectFit='cover';img.style.objectPosition='center 26%';img.style.display='block';av.innerHTML='';av.appendChild(img);}catch(e){}})();</script>
 
 <script>(function(){if(location.pathname.indexOf('recrutadora')>-1)return;var I=['Hora de investir com estratégia: escolha um valor que deixe você confiante para encarar este desafio.'];var G=['Primeiro desafio: leia o cenário com calma e escolha a resposta mais adequada para este momento.','Segundo desafio: observe os detalhes do atendimento e confie na sua leitura da situação.','Terceiro desafio: pense na melhor conduta para o cliente e mantenha a calma ao decidir.','Quarto desafio: compare as alternativas com atenção e escolha a atitude mais profissional.','Quinto desafio: respire fundo, releia o caso e siga a sua melhor intuição profissional.','Sexto desafio: foque no que o cliente precisa agora e selecione a resposta mais completa.','Sétimo desafio: você já avançou bastante; analise este caso com o mesmo cuidado de sempre.','Oitavo e último desafio: feche com atenção e escolha a conduta que você adotaria de verdade.'];function active(){var el=document.querySelector('.screen.active');return el?el.id:''}function fn(){try{var el=document.getElementById('candidate-name');var v=el?(el.value||''):'';v=(v||'').trim();if(!v){var h=document.getElementById('hud-name');if(h)v=(h.textContent||'').trim()}if(!v){var fe=document.getElementById('final-success-name');if(fe)v=(fe.textContent||'').replace(/^,\s*/,'').trim()}if(!v)return'';var f=v.split(/\s+/)[0];return f.length<=2?'':f}catch(e){return''}}function txt(id){var el=document.getElementById(id);return el?(el.textContent||'').trim():''}function timerSeconds(){var t=txt('hud-timer');var p=t.split(':');if(p.length!==2)return null;var a=parseInt(p[0],10),b=parseInt(p[1],10);return isNaN(a)||isNaN(b)?null:a*60+b}function invNum(){var k=document.getElementById('invest-kicker');var m=k?(k.textContent||'').match(/(\d+)/):null;return m?parseInt(m[1],10):0}function invNum(){var k=document.getElementById('invest-kicker');var m=k?(k.textContent||'').match(/(\d+)/):null;return m?parseInt(m[1],10):0}function chNum(){var k=document.getElementById('game-kicker');var m=k?(k.textContent||'').match(/(\d+)/):null;return m?parseInt(m[1],10):0}function pick(a){var i=chNum()?chNum()-1:Math.floor(Date.now()/6000);return a[((i%a.length)+a.length)%a.length]}function withName(m){var n=fn();if(!n)return m;return m+' '+n+'!'}function upd(){try{var b=document.getElementById('mg-bubble');if(!b)return;var id=active(),msg='';if(id==='screen-welcome'){var n=fn();msg='Oi! Eu sou a Musa. Bem-vindo(a) ao processo seletivo!'}else if(id==='screen-invest'){msg=withName('Desafio '+invNum()+': '+pick(I))}else if(id==='screen-result'){msg=withName('Desafio '+chNum()+': etapa concluída! Respire, veja seu resultado e siga tranquilo para a próxima fase.')}else if(id==='screen-final'){var n2=fn();msg=n2?('Boa sorte no processo seletivo, '+n2+'! Estou torcendo por você!'):'Boa sorte no processo seletivo! Estou torcendo por você!'}else if(id==='screen-blocked'){msg=withName('Respire fundo: esta pausa protege a sua prova. Quando voltar, continue com atenção e calma.')}else if(id==='screen-game'){var feedback=txt('game-feedback'),sec=timerSeconds();if(feedback){var f=feedback.toLowerCase();if(f.indexOf('incorreta')>-1||f.indexOf('errada')>-1||f.indexOf('incorreto')>-1){msg='Desafio '+chNum()+': essa alternativa não era a mais adequada; respire, releia o caso e tente outra vez.'}else if(f.indexOf('certa')>-1||f.indexOf('corret')>-1||f.indexOf('parab')>-1){msg='Desafio '+chNum()+': muito bem, você acertou! Continue com essa atenção nos próximos casos.'}else{msg='Desafio '+chNum()+': boa tentativa; continue com calma e observe o retorno com atenção.'}}else if(txt('hints-box')){msg='Desafio '+chNum()+': a pista foi revelada; use essa ajuda com sabedoria e siga para a resposta.'}else if(txt('hints-box')){msg='Desafio '+chNum()+': a pista foi revelada; use essa ajuda com sabedoria e siga para a resposta.'}else if(sec!==null&&sec<30){msg='Desafio '+chNum()+': o tempo está quase acabando; respire e responda com calma antes que acabe.'}else{msg=pick(G)}msg=withName(msg)}else{return}if(b.textContent!==msg)b.textContent=msg}catch(e){}}upd();setInterval(upd,400);try{new MutationObserver(upd).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class']})}catch(e){}})();</script>
+
+<!-- Oferta de pista da Musa ao errar -->
+<style>
+.mg-hint-offer{display:flex;gap:8px;margin-top:2px;flex-wrap:wrap;justify-content:flex-end;pointer-events:auto}
+.mg-hint-offer button{min-height:36px;padding:6px 16px;border-radius:999px;border:1.5px solid #0F766E;font-weight:700;cursor:pointer;font-family:inherit;font-size:14px;pointer-events:auto}
+.mg-hint-sim{background:#0F766E;color:#fff}
+.mg-hint-sim:hover{background:#115E59}
+.mg-hint-sim:disabled{opacity:.45;cursor:not-allowed}
+.mg-hint-nao{background:#FEF3C7;color:#92400E;border-color:#D97706}
+.mg-hint-nao:hover{background:#FDE68A}
+</style>
+<script>
+(function(){
+if(location.pathname.indexOf('recrutadora')>-1)return;
+var FRASE='Ixxi! Você gostaria de uma pista para te ajudar?';
+var offerActive=false,prevText=null,offerBox=null,timer=null,setting=false;
+function bubble(){return document.querySelector('#mascote-guia .mg-bubble');}
+function setBubbleText(t){var b=bubble();if(!b)return;setting=true;b.textContent=t;setting=false;}
+function feedbackErr(){var f=document.getElementById('game-feedback');if(!f)return false;if(f.classList&&f.classList.contains('err'))return true;var t=(f.textContent||'').toLowerCase();return t.indexOf('incorreta')>-1||t.indexOf('errada')>-1||t.indexOf('incorreto')>-1||t.indexOf('ainda não')>-1;}
+function removeOffer(){if(offerBox&&offerBox.parentNode)offerBox.parentNode.removeChild(offerBox);offerBox=null;}
+function hideOffer(restore){removeOffer();if(restore&&prevText!=null)setBubbleText(prevText);offerActive=false;prevText=null;}
+function showOffer(){
+var b=bubble();if(!b)return;
+if(offerBox&&!offerBox.parentNode){offerActive=false;}
+if(!offerActive){prevText=b.textContent;offerActive=true;}
+setBubbleText(FRASE);
+removeOffer();
+offerBox=document.createElement('div');offerBox.className='mg-hint-offer';
+var sim=document.createElement('button');sim.type='button';sim.textContent='Sim';sim.className='mg-hint-sim';
+var nao=document.createElement('button');nao.type='button';nao.textContent='Não';nao.className='mg-hint-nao';
+var hb=document.getElementById('btn-hint');if(hb&&hb.disabled){sim.disabled=true;sim.title='Sem pistas disponíveis no momento';}
+sim.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var h=document.getElementById('btn-hint');if(h&&!h.disabled)h.click();removeOffer();offerActive=false;prevText=null;setBubbleText('Aqui vai uma pista para te ajudar:');});
+nao.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();hideOffer(true);});
+offerBox.appendChild(sim);offerBox.appendChild(nao);
+var parent=b.parentNode||document.body;parent.appendChild(offerBox);
+}
+function schedule(){clearTimeout(timer);timer=setTimeout(function(){if(feedbackErr())showOffer();},140);}
+function init(){
+var btn=document.getElementById('btn-answer');if(btn)btn.addEventListener('click',schedule);
+var fb=document.getElementById('game-feedback');
+if(fb&&window.MutationObserver){var mo=new MutationObserver(function(){schedule();});mo.observe(fb,{attributes:true,childList:true,characterData:true,subtree:true});}
+var b=bubble();
+if(b&&window.MutationObserver){var bo=new MutationObserver(function(){if(setting||!offerActive)return;var bb=bubble();if(!bb)return;if(bb.textContent!==FRASE){removeOffer();offerActive=false;prevText=null;}});bo.observe(b,{childList:true,characterData:true,subtree:true});}
+setInterval(function(){if(offerActive){var g=document.getElementById('screen-game');if(!g||!g.classList.contains('active'))hideOffer(false);}},600);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
