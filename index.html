@@ -856,10 +856,10 @@
     ic.innerHTML = solved ? ICONS.check : (timeout ? ICONS.clock : ICONS.x);
     $("result-title").textContent = solved
       ? "Desafio resolvido!"
-      : (timeout ? "O tempo acabou" : "Desafio encerrado");
+      : (timeout ? "Tempo esgotado! Avance para a próxima pergunta" : "Desafio encerrado");
     $("result-sub").textContent = solved
       ? "Você resolveu “" + e.title + "” em " + fmtTime(timeUsed) + ", com " + state.cur.attempts + (state.cur.attempts===1?" tentativa":" tentativas") + " e " + state.cur.hintsUsed + (state.cur.hintsUsed===1?" pista":" pistas") + "."
-      : "“" + e.title + "” ficou sem solução desta vez — o investimento não retorna.";
+      : (timeout ? "" : "“" + e.title + "” ficou sem solução desta vez — o investimento não retorna.");
     var d = $("result-deltas");
     d.innerHTML = "";
     function delta(txt, cls){
@@ -876,7 +876,7 @@
     if(state.cur.wrong>0) delta("Tentativas erradas: −" + fmt(state.cur.wrong*WRONG_COST) + " pts","minus");
     delta("Saldo atual: " + fmt(state.points) + " pts", state.points>=1000 ? "plus" : "minus");
 
-    $("result-explain").textContent = solved ? "" : e.explain; document.querySelector(".explain").style.display = solved ? "none" : "";
+    $("result-explain").textContent = ""; document.querySelector(".explain").style.display = "none";
     $("btn-next").textContent = state.idx >= ENIGMAS.length - 1 ? "Concluir o teste →" : "Ir para o próximo desafio →";
     updateHUD();
     state.cur = null;
