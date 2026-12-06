@@ -64,3 +64,58 @@ document.getElementById('btn-resend-all').onclick=async function(){for(var i=0;i
 
 
 <script>function normalizeResults(list){return (list||[]).map(function(r,idx){var en=(r&&r.enigma&&typeof r.enigma==='object')?r.enigma:{};var skill=(r&&r.skill)||en.skill||en.tag||'';var enigmaIdx=(r&&typeof r.enigma==='number')?r.enigma:SKILL_BY_ENIGMA.indexOf(skill);if(enigmaIdx<0)enigmaIdx=idx;var correct=(r&&r.correctOption!=null)?r.correctOption:(en.answer!=null?en.answer:null);var chosen=(r&&r.chosenOption!=null)?r.chosenOption:null;if(chosen==null&&r&&r.solved&&correct!=null)chosen=correct;return{enigma:enigmaIdx,skill:skill,title:(r&&r.title)||en.title||'',invest:r?r.invest:null,attempts:r?r.attempts:null,hints:(r&&r.hints!=null)?r.hints:0,wrong:r?r.wrong:null,timeUsed:r?r.timeUsed:null,chosenOption:chosen,options:(r&&r.options)||en.options||[],solved:!!(r&&r.solved),correctOption:correct,explain:(r&&r.explain)||en.explain||''};});}var _reportOrig=report;report=function(a){a.results=normalizeResults(a.results);return _reportOrig(a);};</script>
+
+<script>
+async function deleteAttemptByIndex(i){
+  var a = attempts[i];
+  if(!a) return;
+  var nome = a.candidate_name || a.nome || a.name || 'candidato(a) sem nome';
+  if(!confirm('Excluir a tentativa de ' + nome + '? Esta acao nao pode ser desfeita e nao afetara as demais tentativas.')) return;
+  if(window.SUPABASE_URL && SUPABASE_URL.indexOf('AQUI')===-1 && a.id){
+    try{
+      var resp = await fetch(SUPABASE_URL + '/rest/v1/attempts?id=eq.' + encodeURIComponent(a.id), {method:'DELETE', headers:{apikey:SUPABASE_ANON, Authorization:'Bearer ' + SUPABASE_ANON, Prefer:'return=minimal'}});
+      if(!resp.ok){ alert('Nao foi possivel excluir no servidor (HTTP ' + resp.status + '). Verifique a politica de exclusao (DELETE) no Supabase.'); return; }
+    }catch(e){ alert('Erro ao excluir no servidor: ' + e.message); return; }
+  }
+  try{
+    var raw = localStorage.getItem('processo_seletivo_attempts');
+    if(raw){
+      var arr = JSON.parse(raw);
+      var filtrado = arr.filter(function(x){
+        if(a.id && x.id) return String(x.id) !== String(a.id);
+        return !(x.candidate_name === a.candidate_name && x.started_at === a.started_at);
+      });
+      localStorage.setItem('processo_seletivo_attempts', JSON.stringify(filtrado));
+    }
+  }catch(e){}
+  attempts.splice(i,1);
+  render();
+}
+function addDeleteButtons(){
+  var list = document.getElementById('list');
+  if(!list) return;
+  var cards = list.querySelectorAll(':scope > div');
+  cards.forEach(function(card, idx){
+    if(card.querySelector('.btn-excluir-tentativa')) return;
+    if(!card.querySelector('h3')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ghost btn-excluir-tentativa';
+    btn.textContent = 'Excluir';
+    btn.style.cssText = 'margin-left:8px;color:#b91c1c;';
+    btn.onclick = function(){ deleteAttemptByIndex(idx); };
+    var btnContainer = null;
+    card.querySelectorAll('div').forEach(function(d){ if(d.querySelector('button') && !btnContainer) btnContainer = d; });
+    if(btnContainer) btnContainer.appendChild(btn); else card.appendChild(btn);
+  });
+}
+(function(){
+  function init(){
+    var list = document.getElementById('list');
+    if(!list) return;
+    addDeleteButtons();
+    new MutationObserver(function(){ addDeleteButtons(); }).observe(list, {childList:true, subtree:true});
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
