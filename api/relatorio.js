@@ -57,6 +57,12 @@ function textToEmailHtml(text) {
   return out.join('');
 }
 module.exports = async (req, res) => {
+  if (req.method === 'GET' && req.query && req.query.preview) {
+    var amostra = ['PROCESSO SELETIVO \u2014 RELAT\u00d3RIO DO CANDIDATO', 'Candidato(a): Candidata de teste', 'In\u00edcio: 06/12/2026, 15:30', 'T\u00e9rmino: 06/12/2026, 15:32', 'Status: CONCLU\u00cdDO', 'Desafios resolvidos: 7 de 8', 'Pontos finais do jogo: 1730 (o candidato come\u00e7ou com 1.000)', 'RELAT\u00d3RIO DE COMPATIBILIDADE: 82% (Forte)', 'Perfil compat\u00edvel com a vaga.', '- Trabalho em equipe: 96 (Forte) \u2014 Acertou de 1\u00aa, sem pistas. Exemplo de explica\u00e7\u00e3o da compet\u00eancia.', '- Intelig\u00eancia emocional: 40 (A desenvolver) \u2014 N\u00e3o acertou de primeira. Exemplo de explica\u00e7\u00e3o da compet\u00eancia.', '', 'PERGUNTAS SUGERIDAS PARA A ENTREVISTA \u2014 M\u00c9TODO STAR (pontos a desenvolver ou que o candidato n\u00e3o acertou de primeira):', 'Pe\u00e7a um exemplo real do passado do candidato. Se a resposta ficar gen\u00e9rica, aprofunde com as perguntas de Situa\u00e7\u00e3o, Tarefa, A\u00e7\u00e3o e Resultado.', 'Intelig\u00eancia emocional:', '1. Conte uma situa\u00e7\u00e3o em que voc\u00ea precisou lidar com uma emo\u00e7\u00e3o forte no trabalho.', 'Situa\u00e7\u00e3o: Exemplo de situa\u00e7\u00e3o.', 'Tarefa: Exemplo de tarefa.', 'A\u00e7\u00e3o: Exemplo de a\u00e7\u00e3o.', 'Resultado: Exemplo de resultado.', '', '\u2014 Situa\u00e7\u00e3o 1: Exemplo de t\u00edtulo (Trabalho em equipe)', 'Linha de jogo: investimento 100, tentativas 1, pistas 0, tempo 30s', 'Resposta do candidato: C) Exemplo de resposta', 'Resultado: ACERTOU', 'Por que a melhor resposta \u00e9 a C: Exemplo de explica\u00e7\u00e3o.', '', '\u2014 Situa\u00e7\u00e3o 2: Outro exemplo de t\u00edtulo (Intelig\u00eancia emocional)', 'Linha de jogo: investimento 200, tentativas 2, pistas 1, tempo 45s', 'Resposta do candidato: A) Exemplo de resposta', 'Resultado: N\u00c3O ACERTOU \u2014 a melhor resposta era a B: Exemplo de resposta correta', 'Por que a melhor resposta \u00e9 a B: Exemplo de explica\u00e7\u00e3o.'].join('\n');
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.status(200).send(textToEmailHtml(amostra));
+    return;
+  }
   if (req.method !== 'POST') { res.status(405).json({ ok: false, error: 'M\u00e9todo n\u00e3o permitido' }); return; }
   const { to, subject, text, html } = req.body || {};
   const key = process.env.RESEND_API_KEY;
