@@ -62,3 +62,5 @@ document.getElementById('btn-resend-all').onclick=async function(){for(var i=0;i
 
 
 
+
+<script>function normalizeResults(list){return (list||[]).map(function(r,idx){var en=(r&&r.enigma&&typeof r.enigma==='object')?r.enigma:{};var skill=(r&&r.skill)||en.skill||en.tag||'';var enigmaIdx=(r&&typeof r.enigma==='number')?r.enigma:SKILL_BY_ENIGMA.indexOf(skill);if(enigmaIdx<0)enigmaIdx=idx;var correct=(r&&r.correctOption!=null)?r.correctOption:(en.answer!=null?en.answer:null);var chosen=(r&&r.chosenOption!=null)?r.chosenOption:null;if(chosen==null&&r&&r.solved&&correct!=null)chosen=correct;return{enigma:enigmaIdx,skill:skill,title:(r&&r.title)||en.title||'',invest:r?r.invest:null,attempts:r?r.attempts:null,hints:(r&&r.hints!=null)?r.hints:0,wrong:r?r.wrong:null,timeUsed:r?r.timeUsed:null,chosenOption:chosen,options:(r&&r.options)||en.options||[],solved:!!(r&&r.solved),correctOption:correct,explain:(r&&r.explain)||en.explain||''};});}var _reportOrig=report;report=function(a){a.results=normalizeResults(a.results);return _reportOrig(a);};</script>
