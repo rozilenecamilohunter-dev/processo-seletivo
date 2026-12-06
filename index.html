@@ -11,19 +11,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#F6F4FB; --surface:#FFFFFF; --surface-2:#EFEBF9; --ink:#211537; --muted:#5F5480; --line:#DCD2F2;
-    --teal:#6414D1; --teal-dark:#43099C; --teal-soft:#EFE8FD; --amber:#D98E04; --amber-strong:#B97A00; --amber-bg:#FCEFCB;
+    --bg:#F7F5F0; --surface:#FFFFFF; --surface-2:#EAF2F0; --ink:#1F2937; --muted:#5F6F6D; --line:#D7E2DF;
+    --teal:#0F766E; --teal-dark:#115E59; --teal-soft:#E0F0EC; --amber:#D97706; --amber-strong:#B45309; --amber-bg:#FEF3C7;
     --red:#BE3A2B; --red-bg:#FBE9E6; --green:#177245; --green-bg:#E1F2E6;
-    --hero-bg:#E9DFFB; --hero-ink:#2A1152; --hero-muted:#55467A; --hero-accent:#6414D1;
-    --hero-card-bg:rgba(255,255,255,.55); --hero-card-line:rgba(100,20,209,.25);
-    --shadow:0 10px 30px rgba(43,16,84,.12); --radius:18px;
+    --hero-bg:#E6F2F0; --hero-ink:#1F2937; --hero-muted:#4A5E5A; --hero-accent:#0F766E;
+    --hero-card-bg:rgba(255,255,255,.55); --hero-card-line:rgba(15,118,110,.25);
+    --shadow:0 10px 30px rgba(15,60,55,.12); --radius:18px;
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#130C22; --surface:#1E1533; --surface-2:#291D45; --ink:#F0EAFB; --muted:#B3A6D4; --line:#3B2C5E;
-      --teal:#A678FF; --teal-dark:#CDB2FF; --teal-soft:#2C1B52; --amber:#F2B33D; --amber-strong:#F2B33D; --amber-bg:#3A2F12;
+      --bg:#0E1B1A; --surface:#162423; --surface-2:#223734; --ink:#EEF2F1; --muted:#A8BBB7; --line:#2F4541;
+      --teal:#14B8A6; --teal-dark:#5EEAD4; --teal-soft:#134E4A; --amber:#F59E0B; --amber-strong:#F59E0B; --amber-bg:#3A2F12;
       --red:#FF8A7A; --red-bg:#3D1F1B; --green:#5ED598; --green-bg:#173528;
-      --hero-bg:#2A1454; --hero-ink:#F4EEFE; --hero-muted:#CDBCEC; --hero-accent:#C4A6FF;
+      --hero-bg:#12332F; --hero-ink:#F0F7F5; --hero-muted:#B8D4CF; --hero-accent:#5EEAD4;
       --hero-card-bg:rgba(255,255,255,.06); --hero-card-line:rgba(255,255,255,.18);
       --shadow:0 10px 30px rgba(0,0,0,.35);
     }
@@ -138,11 +138,11 @@
   .hint-item{background:var(--amber-bg);border:1px dashed var(--amber);border-radius:12px;padding:11px 14px;font-size:14.5px;line-height:1.5}
   .hint-item b{color:var(--amber-strong)}
   .attempts-note{margin-left:auto;font-size:13.5px;color:var(--muted)}
-  .twist-banner{display:none;background:#43099C;color:#fff;border-radius:14px;padding:16px 18px;margin-bottom:16px}
-  @media (prefers-color-scheme: dark){.twist-banner{background:#2C1B52}}
+  .twist-banner{display:none;background:#115E59;color:#fff;border-radius:14px;padding:16px 18px;margin-bottom:16px}
+  @media (prefers-color-scheme: dark){.twist-banner{background:#134E4A}}
   .twist-banner.show{display:block;animation:rise .35s ease both}
   .twist-banner b{font-size:16px;display:flex;gap:9px;align-items:center}
-  .twist-banner p{margin:6px 0 0;line-height:1.55;font-size:14.5px;color:#D9CCF7}
+  .twist-banner p{margin:6px 0 0;line-height:1.55;font-size:14.5px;color:#BFEDE6}
   .step-tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--surface-2);border:1px solid var(--line);padding:5px 10px;border-radius:999px;margin-bottom:12px;color:var(--muted)}
   .result-hero{text-align:center;padding:8px 0 4px}
   .result-ic{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px}
